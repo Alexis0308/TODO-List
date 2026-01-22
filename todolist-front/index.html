@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>TODO List</title>
+  <link rel="stylesheet" href="diseno.css">
+</head>
+<body>
+
+  <div class="container">
+    <h2>TODO List</h2>
+    <form id="taskForm">
+      <input type="text" id="titulo" placeholder="Título" required>
+      <textarea id="descripcion" placeholder="Descripción" required></textarea>
+
+      <select id="estado" class="estado-select">
+        <option value="pendiente">Pendiente</option>
+        <option value="en-proceso">En proceso</option>
+        <option value="completada">Completada</option>
+      </select>
+
+      <button type="submit">Agregar</button>
+    </form>
+
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Título</th>
+          <th>Descripción</th>
+          <th>Estado</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody id="taskTable"></tbody>
+    </table>
+
+    <div id="modalEliminar" class="modal hidden">
+  <div class="modal-content">
+    <h3>¿Eliminar tarea?</h3>
+    <p>Esta acción no se puede deshacer</p>
+    <div class="modal-actions">
+      <button class="btn-cancelar" onclick="closeModal()">Cancelar</button>
+      <button class="btn-eliminar" onclick="confirmDelete()">Eliminar</button>
+    </div>
+  </div>
+</div>
+
+  </div>
+
+  <script src="llamadas.js"></script>
+</body>
+</html>
